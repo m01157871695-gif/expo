@@ -203,8 +203,7 @@ struct RegisteredViewDecodingTests {
     await MainActor.run {
       ExpoNativeView.registerComponent(EndToEndView.self, componentName: componentName)
     }
-    let viewClass: AnyClass = try #require(NSClassFromString(componentName))
-    let (title, isMainThread) = await decodeTitleOnJavaScriptThread(viewClass: viewClass, source: "({ title: 'Card' })")
+    let (title, isMainThread) = await decodeTitleOnJavaScriptThread(viewClass: EndToEndView.self, source: "({ title: 'Card' })")
 
     #expect(title == "Card")
     #expect(isMainThread == false)
